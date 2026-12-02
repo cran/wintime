@@ -461,30 +461,30 @@ wintime <- function(type,Time,Delta,trt,cov = NULL,model = NULL,resample = NULL,
     }
     components_var <- sd_components^2
     if (type == "wtr" || type == "rwtr") {
-      p <- (1-pnorm(abs(data-1)/sd_type,mean=0,sd=1))
+      p <- (1-pnorm((1-data)/sd_type,mean=0,sd=1))
     }
-    else if (type == "ewt" || type == "rmt" || type== "ewtpr" || type== "rewtpr" || type == "max") {
+    else if (type == "max") {
       p <- (sum(data < resample_data) + 1)/(resample_num + 1)
       #cat('num=',sum(data < resample_data)+1,'\n')
       #cat('denom=',resample_num+1,'\n')
     }
     else {
-      p <- (1-pnorm(abs(data)/sd_type,mean=0,sd=1))
+      p <- (1-pnorm(data/sd_type,mean=0,sd=1))
     }
   }
   else {
-    # message <- paste("No resampling method specified; analysis performed on original data.")
+    message <- paste("No resampling method specified; analysis performed on original data.")
     if (type %in% c("ewtr","ewtp","rewtp","ewtpr","rewtpr")) {
       variance <- obs_data[[2]]
       #cat('variance=',variance,'\n')
-      p <- (1-pnorm(abs(data)/sqrt(variance),mean=0,sd=1))
+      p <- (1-pnorm(data/sqrt(variance),mean=0,sd=1))
     }
   }
   #cat('components=','\n')
   #print(components)
   #cat('components_var=','\n')
   #print(components_var)
-#  cat('warnings','\n')
+  #cat('warnings','\n')
   # ---------------------------------------------------------------------------------------------------
   # Warning message for certain combinations of type and model/resampling method
   # ---------------------------------------------------------------------------------------------------
